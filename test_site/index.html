@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Executor Test Site</title>
+  <link rel="icon" href="data:,">
+  <style>
+    #hover-message { display: none; }
+    #hover-box:hover + #hover-message { display: block; }
+    #drop-zone {
+      width: 200px;
+      height: 80px;
+      border: 2px dashed black;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Executor Test Site</h1>
+
+  <input id="name" placeholder="Name">
+  <input id="typing" placeholder="Typing">
+  <button id="clear-button" onclick="document.getElementById('typing').value=''">Clear</button>
+
+  <select id="country">
+    <option value="">Choose</option>
+    <option value="Morocco">Morocco</option>
+    <option value="France">France</option>
+  </select>
+
+  <label>
+    <input type="checkbox" id="terms">
+    Accept terms
+  </label>
+
+  <button id="submit" onclick="submitForm()">
+    Submit
+  </button>
+
+  <p id="result"></p>
+
+  <div id="hover-box">Hover me</div>
+  <p id="hover-message">Hover works</p>
+
+  <input type="file" id="file-upload">
+
+  <a id="download-link" href="download.txt" download>Download file</a>
+
+  <a id="new-tab-link" href="https://example.com" target="_blank">Open new tab</a>
+
+  <iframe id="test-frame" src="frame.html" width="500" height="200"></iframe>
+
+  <div id="drag-source" draggable="true">Drag me</div>
+  <div id="drop-zone">Drop zone</div>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const country = document.getElementById('country').value;
+      const termsAccepted = document.getElementById('terms').checked;
+      const result = document.getElementById('result');
+
+      if (!name) {
+        result.innerText = 'Name is required';
+        return;
+      }
+
+      if (!country) {
+        result.innerText = 'Country is required';
+        return;
+      }
+
+      if (!termsAccepted) {
+        result.innerText = 'Please accept terms';
+        return;
+      }
+
+      result.innerText = 'Form submitted successfully';
+    }
+  </script>
+</body>
+</html>

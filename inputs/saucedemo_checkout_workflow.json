@@ -1,0 +1,132 @@
+{
+  "workflow_name": "saucedemo_login_cart_checkout",
+  "description": "Log in to SauceDemo, add a product to the cart, complete checkout, and verify the order confirmation.",
+  "site_url": "https://www.saucedemo.com",
+  "steps": [
+    {
+      "step_id": 1,
+      "name": "open_login_page",
+      "action": "navigate",
+      "url": "https://www.saucedemo.com"
+    },
+    {
+      "step_id": 2,
+      "name": "verify_login_page",
+      "action": "verify_visible",
+      "selector": "#login-button"
+    },
+    {
+      "step_id": 3,
+      "name": "fill_username",
+      "action": "fill",
+      "selector": "#user-name",
+      "value_from": "credentials.saucedemo_username"
+    },
+    {
+      "step_id": 4,
+      "name": "fill_password",
+      "action": "fill",
+      "selector": "#password",
+      "value_from": "credentials.saucedemo_password"
+    },
+    {
+      "step_id": 5,
+      "name": "submit_login",
+      "action": "click",
+      "selector": "#login-button"
+    },
+    {
+      "step_id": 6,
+      "name": "verify_products_page",
+      "action": "verify_text",
+      "selector": ".title",
+      "expected_text": "Products"
+    },
+    {
+      "step_id": 7,
+      "name": "add_backpack_to_cart",
+      "action": "click",
+      "selector": "[data-test='add-to-cart-sauce-labs-backpack']"
+    },
+    {
+      "step_id": 8,
+      "name": "verify_cart_badge",
+      "action": "verify_text",
+      "selector": ".shopping_cart_badge",
+      "expected_text": "1"
+    },
+    {
+      "step_id": 9,
+      "name": "open_cart",
+      "action": "click",
+      "selector": ".shopping_cart_link"
+    },
+    {
+      "step_id": 10,
+      "name": "verify_cart_item",
+      "action": "verify_text",
+      "selector": ".inventory_item_name",
+      "expected_text": "Sauce Labs Backpack"
+    },
+    {
+      "step_id": 11,
+      "name": "start_checkout",
+      "action": "click",
+      "selector": "[data-test='checkout']"
+    },
+    {
+      "step_id": 12,
+      "name": "fill_first_name",
+      "action": "fill",
+      "selector": "[data-test='firstName']",
+      "value_from": "credentials.first_name"
+    },
+    {
+      "step_id": 13,
+      "name": "fill_last_name",
+      "action": "fill",
+      "selector": "[data-test='lastName']",
+      "value_from": "credentials.last_name"
+    },
+    {
+      "step_id": 14,
+      "name": "fill_postal_code",
+      "action": "fill",
+      "selector": "[data-test='postalCode']",
+      "value_from": "credentials.postal_code"
+    },
+    {
+      "step_id": 15,
+      "name": "continue_checkout",
+      "action": "click",
+      "selector": "[data-test='continue']"
+    },
+    {
+      "step_id": 16,
+      "name": "verify_checkout_overview",
+      "action": "verify_text",
+      "selector": ".title",
+      "expected_text": "Checkout: Overview"
+    },
+    {
+      "step_id": 17,
+      "name": "finish_checkout",
+      "action": "click",
+      "selector": "[data-test='finish']"
+    },
+    {
+      "step_id": 18,
+      "name": "verify_order_complete",
+      "action": "verify_text",
+      "selector": ".complete-header",
+      "expected_text": "Thank you for your order!"
+    },
+    {
+      "step_id": 19,
+      "name": "take_checkout_screenshot",
+      "action": "screenshot",
+      "path": "screenshots/saucedemo_checkout_complete.png",
+      "full_page": true
+    }
+  ]
+}

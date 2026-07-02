@@ -1,0 +1,33 @@
+{
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "model_prefix": "ollama_chat",
+    "base_url": "http://localhost:11434",
+    "timeout": 120,
+    "max_tokens": 800,
+    "temperature": 0.2
+  },
+  "browser": {
+    "browser_name": "chromium",
+    "headless": false,
+    "timeout": 30000,
+    "slow_mo": 100,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "execution": {
+    "stop_on_failure": false,
+    "screenshot_on_failure": true,
+    "video": false,
+    "trace": false
+  },
+  "paths": {
+    "workflow_tree": "inputs/workflow_tree.json",
+    "credentials": "inputs/credentials.json",
+    "execution_result": "reports/execution_result.json",
+    "screenshots": "screenshots"
+  }
+}

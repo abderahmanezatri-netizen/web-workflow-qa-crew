@@ -1,0 +1,25 @@
+from crewai import Crew,Process,LLM
+
+def creat_llm():
+    return LLM(
+        model="",
+        base_url=""
+    )
+
+def create_crew():
+    llm=creat_llm()
+
+    json_reader_tool=JSONReaderTool()
+
+    workflow_analyst_agent= creat_workflow_agent_analyst(llm,[json_reader_tool])
+
+    task= creat_task(workflow_analyst_agent,"context")
+
+    crew= crew(
+        agents=[],
+        tasks=[],
+        process=process.sequential,
+        verbose=True
+    )    
+
+    return=crew

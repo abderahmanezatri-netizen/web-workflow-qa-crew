@@ -1,0 +1,65 @@
+{
+  "workflow_name": "real_site_automation_exercise_product_search",
+  "description": "Test a real website by opening Automation Exercise, navigating to Products, searching for a product, and verifying results.",
+  "site_url": "https://automationexercise.com",
+  "steps": [
+    {
+      "step_id": 1,
+      "name": "open_homepage",
+      "action": "navigate",
+      "url": "https://automationexercise.com"
+    },
+    {
+      "step_id": 2,
+      "name": "verify_homepage_loaded",
+      "action": "verify_text",
+      "selector": "body",
+      "expected_text": "Home"
+    },
+    {
+      "step_id": 3,
+      "name": "click_products_link",
+      "action": "click",
+      "selector": "a[href='/products']"
+    },
+    {
+      "step_id": 4,
+      "name": "wait_for_search_input",
+      "action": "wait_for_selector",
+      "selector": "#search_product"
+    },
+    {
+      "step_id": 5,
+      "name": "fill_search_input",
+      "action": "fill",
+      "selector": "#search_product",
+      "value_from": "credentials.search_text"
+    },
+    {
+      "step_id": 6,
+      "name": "click_search_button",
+      "action": "click",
+      "selector": "#submit_search"
+    },
+    {
+      "step_id": 7,
+      "name": "verify_search_results_title",
+      "action": "verify_text",
+      "selector": "body",
+      "expected_text": "Searched Products"
+    },
+    {
+      "step_id": 8,
+      "name": "verify_product_result_visible",
+      "action": "verify_visible",
+      "selector": ".features_items"
+    },
+    {
+      "step_id": 9,
+      "name": "take_real_site_screenshot",
+      "action": "screenshot",
+      "path": "screenshots/real_site_search.png",
+      "full_page": true
+    }
+  ]
+}

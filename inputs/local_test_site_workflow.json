@@ -1,0 +1,75 @@
+{
+  "workflow_name": "local_executor_test_site",
+  "description": "Stable local test site workflow for validating the QA executor without third-party ads, trackers, or external network noise.",
+  "site_url": "http://localhost:8000",
+  "steps": [
+    {
+      "step_id": 1,
+      "name": "open_local_homepage",
+      "action": "navigate",
+      "url": "http://localhost:8000"
+    },
+    {
+      "step_id": 2,
+      "name": "verify_page_loaded",
+      "action": "verify_text",
+      "selector": "body",
+      "expected_text": "Executor Test Site"
+    },
+    {
+      "step_id": 3,
+      "name": "fill_name",
+      "action": "fill",
+      "selector": "#name",
+      "value_from": "credentials.first_name"
+    },
+    {
+      "step_id": 4,
+      "name": "fill_typing",
+      "action": "fill",
+      "selector": "#typing",
+      "value": "hello local site"
+    },
+    {
+      "step_id": 5,
+      "name": "select_country",
+      "action": "select_option",
+      "selector": "#country",
+      "value_from": "credentials.country"
+    },
+    {
+      "step_id": 6,
+      "name": "accept_terms",
+      "action": "check",
+      "selector": "#terms"
+    },
+    {
+      "step_id": 7,
+      "name": "submit_form",
+      "action": "click",
+      "selector": "#submit"
+    },
+    {
+      "step_id": 8,
+      "name": "verify_submit_result",
+      "action": "verify_text",
+      "selector": "#result",
+      "expected_text": "Form submitted successfully"
+    },
+    {
+      "step_id": 9,
+      "name": "verify_iframe_text",
+      "action": "iframe_verify_text",
+      "iframe_selector": "#test-frame",
+      "selector": "body",
+      "expected_text": "Iframe Area"
+    },
+    {
+      "step_id": 10,
+      "name": "take_local_screenshot",
+      "action": "screenshot",
+      "path": "screenshots/local_test_site.png",
+      "full_page": true
+    }
+  ]
+}

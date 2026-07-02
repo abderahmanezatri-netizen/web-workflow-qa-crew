@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.env
+.crewai_storage/
+
+reports/*.json
+reports/*.md
+!reports/.gitkeep
+screenshots/
+downloads/
+generated_workflows/
+
+*.zip
